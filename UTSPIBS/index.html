@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PIBS Dimss</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <video autoplay muted loop id="background-video">
+        <source src="image/videoplayback.mp4" type="video/mp4">
+        
+    </video>
+
+    <header class="container">
+        <div class="profile-image">
+            <img src="image/WhatsApp Image 2025-10-20 at 23.09.24_756f6a7b.jpg" alt="Gambar Profil Mahasiswa">
+        </div>
+        <div class="profile-text">Dimas Dwi Prasetyo</div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#" onclick="showSection('1')">Biodata</a></li>
+            <li><a href="#" onclick="showSection('2')">Pendidikan</a></li>
+            <li><a href="#" onclick="showSection('3')">Pengalaman</a></li>
+            <li><a href="#" onclick="showSection('4')">Keahlian</a></li>
+            <li><a href="#" onclick="showSection('5')">Publikasi</a></li>
+            <li><a href="#" onclick="showSection('6')">Tentang Saya</a></li>
+        </ul>
+    </nav>
+
+    <section id="content">
+        <div id="1">
+            <h2>Biodata</h2>
+            <p><strong>NIM:</strong> 2024081029</p>
+            <p><strong>Nama:</strong> Dimas Dwi Prasetyo</p>
+            <p><strong>Agama:</strong> Islam</p>
+            <p><strong>Tanggal lahir:</strong> 15 Juni 2006</p>
+            <p><strong>Tempat lahir:</strong> Tanggerang</p>
+        </div>
+
+        <div id="2" style="display: none;">
+            <h2>Pendidikan</h2>
+            <p><strong>SD:</strong> SDN Pamulang 01</p>
+            <p><strong>SMP:</strong> SMPN 20 Tangsel</p>
+            <p><strong>SMA:</strong> SMAN 6 Tangsel</p>
+            <p><strong>PERGURUAN TINGGI:</strong> Universitas Pembangunan Jaya</p>
+        </div>
+
+        <div id="3" style="display: none;">
+            <h2>Pengalaman</h2>
+            <p><strong>Proyek:</strong> Web Development Jaya Stock Club</p>
+            <p><strong>Event Organizer:</strong> Himasif 2025 Divisi Non Akademik</p>
+            <p><strong>Event Organizer:</strong> Prima 2025 Divisi Acara</p>
+        </div>
+
+        <div id="4" style="display: none;">
+            <h2>Keahlian</h2>
+            <p><strong>Programming:</strong> JavaScript, Python, HTML, CSS</p>
+            <p><strong>Database:</strong> MySQL</p>
+            <p><strong>Framework:</strong> Laravel</p>
+        </div>
+
+        <div id="5" style="display: none;">
+            <h2>Publikasi</h2>
+            <p><strong>Link YouTube:</strong> <a href="https://www.youtube.com/@dimasdwiprasetyo5908" target="_blank">www.youtube.com/@dimasdwiprasetyo5908</a></p>
+            <p><strong>Link GitHub:</strong> <a href="https://github.com/Teenageers" target="_blank">https://github.com/Teenageers</a></p>
+        </div>
+
+        <div id="6" style="display: none;">
+            <h2>Tentang Saya</h2>
+            <p><strong>Whatsapp:</strong> <a href="https://wa.me/qr/7XPNMCGXX3UTC1 " target="_blank">Chat via Whatsapp</a></p>
+            <p><strong>Instagram:</strong> <a href="https://www.instagram.com/dimasdwip.06?igsh=MTZqOHJoa3B4OWY2aA==" target="_blank">Instagram</a></p>
+        </div>
+    </section>
+
+    <aside>
+        <h3>Hobi</h3>
+        <ul>
+            <li>Futsal</li>
+            <li>Games</li>
+            <li>Programming</li>
+            <li>Event Organizer</li>
+        </ul>
+    </aside>
+
+    <footer>
+        <div class="left">
+            <p>Twitter: @Dimsss</p>
+            <p>FB: @dimasdwip</p>
+            <p>Instagram: @dimasdwip.06</p>
+        </div>
+        <div class="center">&copy; Copyright 2025. All Rights Reserved</div>
+        <div class="right">Presented by Dimas Dwi Prasetyo</div>
+    </footer>
+
+    <script>
+        function showSection(contentId) {
+            const sections = document.querySelectorAll('section > div');
+            sections.forEach(section => section.style.display = 'none');
+            document.getElementById(contentId).style.display = 'block';
+        }
+
+        // Menampilkan section pertama secara default
+        document.addEventListener('DOMContentLoaded', function() {
+            showSection('1');
+        });
+    </script>
+    <script>
+    // Fungsi untuk menampilkan section dengan animasi
+    function showSection(contentId) {
+        const sections = document.querySelectorAll('section > div');
+        const navLinks = document.querySelectorAll('nav ul li a');
+        
+        // Sembunyikan semua sections dengan animasi
+        sections.forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(20px)';
+            setTimeout(() => {
+                section.style.display = 'none';
+            }, 300);
+        });
+        
+        // Hapus class active dari semua link
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+        });
+        
+        // Tambah class active ke link yang diklik
+        event.target.classList.add('active');
+        
+        // Tampilkan section yang dipilih dengan animasi
+        setTimeout(() => {
+            const activeSection = document.getElementById(contentId);
+            activeSection.style.display = 'block';
+            setTimeout(() => {
+                activeSection.style.opacity = '1';
+                activeSection.style.transform = 'translateY(0)';
+                activeSection.style.transition = 'all 0.5s ease-out';
+            }, 50);
+        }, 300);
+    }
+
+    // Inisialisasi saat halaman dimuat
+    document.addEventListener('DOMContentLoaded', function() {
+        // Tampilkan section pertama
+        showSection('1');
+        
+        // Tambah event listener untuk semua link navbar
+        const navLinks = document.querySelectorAll('nav ul li a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+            });
+        });
+        
+        // Set link pertama sebagai aktif
+        navLinks[0].classList.add('active');
+    });
+     // Fungsi untuk membuat partikel background
+    function createParticles() {
+        const particlesContainer = document.createElement('div');
+        particlesContainer.className = 'particles';
+        document.body.appendChild(particlesContainer);
+
+        for (let i = 0; i < 20; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            
+            // Random properties
+            const size = Math.random() * 6 + 2;
+            const left = Math.random() * 100;
+            const delay = Math.random() * 15;
+            const duration = Math.random() * 10 + 10;
+            
+            particle.style.width = `${size}px`;
+            particle.style.height = `${size}px`;
+            particle.style.left = `${left}vw`;
+            particle.style.animationDelay = `${delay}s`;
+            particle.style.animationDuration = `${duration}s`;
+            particle.style.background = `rgba(${136 + Math.random() * 50}, ${192 + Math.random() * 30}, ${208 + Math.random() * 30}, ${0.3 + Math.random() * 0.4})`;
+            
+            particlesContainer.appendChild(particle);
+        }
+    }
+
+    // Fungsi untuk menambahkan ikon ke navbar
+    function addNavIcons() {
+        const navItems = document.querySelectorAll('nav ul li a');
+        const icons = [
+            '👤', '🎓', '💼', '⚡', '📰', 'ℹ️'
+        ];
+        
+        navItems.forEach((item, index) => {
+            const iconSpan = document.createElement('span');
+            iconSpan.className = 'nav-icon';
+            iconSpan.textContent = icons[index];
+            iconSpan.style.fontSize = '18px';
+            item.insertBefore(iconSpan, item.firstChild);
+        });
+    }
+
+    // Fungsi untuk menambahkan ikon sosial media
+    function addSocialIcons() {
+        const footerLeft = document.querySelector('footer .left');
+        const socialIcons = document.createElement('div');
+        socialIcons.className = 'social-icons';
+        
+        const socialLinks = [
+            { icon: '🐦', url: '#' },
+            { icon: '👤', url: '#' },
+            { icon: '📷', url: 'https://www.instagram.com/dimasdwip.06?igsh=MTZqOHJoa3B4OWY2aA==' }
+        ];
+        
+        socialLinks.forEach(social => {
+            const link = document.createElement('a');
+            link.href = social.url;
+            link.target = '_blank';
+            link.className = 'social-icon';
+            link.innerHTML = social.icon;
+            link.style.fontSize = '18px';
+            link.style.textDecoration = 'none';
+            link.style.color = '#d8dee9';
+            socialIcons.appendChild(link);
+        });
+        
+        footerLeft.appendChild(socialIcons);
+    }
+
+    // Fungsi untuk menampilkan section dengan animasi
+    function showSection(contentId) {
+        const sections = document.querySelectorAll('section > div');
+        const navLinks = document.querySelectorAll('nav ul li a');
+        
+        // Animate out current sections
+        sections.forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(30px) scale(0.95)';
+            setTimeout(() => {
+                section.style.display = 'none';
+            }, 400);
+        });
+        
+        // Remove active class from all links
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+        });
+        
+        // Add active class to clicked link with animation
+        event.target.classList.add('active');
+        event.target.style.animation = 'none';
+        setTimeout(() => {
+            event.target.style.animation = 'activePulse 2s infinite';
+        }, 10);
+        
+        // Show selected section with animation
+        setTimeout(() => {
+            const activeSection = document.getElementById(contentId);
+            activeSection.style.display = 'block';
+            setTimeout(() => {
+                activeSection.style.opacity = '1';
+                activeSection.style.transform = 'translateY(0) scale(1)';
+                activeSection.style.transition = 'all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
+            }, 50);
+        }, 400);
+    }
+
+    // Inisialisasi saat halaman dimuat
+    document.addEventListener('DOMContentLoaded', function() {
+        // Buat efek partikel
+        createParticles();
+        
+        // Tambahkan ikon ke navbar
+        addNavIcons();
+        
+        // Tambahkan ikon sosial media
+        addSocialIcons();
+        
+        // Tampilkan section pertama
+        showSection('1');
+        
+        // Tambah event listener untuk semua link navbar
+        const navLinks = document.querySelectorAll('nav ul li a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+            });
+        });
+        
+        // Set link pertama sebagai aktif
+        navLinks[0].classList.add('active');
+        
+        // Tambahkan efek hover dinamis pada profile
+        const profileImage = document.querySelector('.profile-image');
+        profileImage.addEventListener('mouseenter', function() {
+            this.style.animation = 'profileFloat 3s ease-in-out infinite, hologramEffect 4s linear infinite';
+        });
+        
+        profileImage.addEventListener('mouseleave', function() {
+            this.style.animation = 'profileFloat 6s ease-in-out infinite, hologramEffect 8s linear infinite';
+        });
+    });
+
+    // Efek parallax untuk video background
+    window.addEventListener('scroll', function() {
+        const scrolled = window.pageYOffset;
+        const video = document.getElementById('background-video');
+        if (video) {
+            video.style.transform = `scale(1.1) translateY(${scrolled * 0.5}px)`;
+        }
+    });
+
+    // Efek ketik untuk judul
+    function typeWriter(element, text, speed = 100) {
+        let i = 0;
+        element.innerHTML = '';
+        
+        function type() {
+            if (i < text.length) {
+                element.innerHTML += text.charAt(i);
+                i++;
+                setTimeout(type, speed);
+            }
+        }
+        type();
+    }
+
+    // Jalankan efek ketik setelah halaman dimuat
+    window.onload = function() {
+        const profileText = document.querySelector('.profile-text');
+        if (profileText) {
+            const originalText = profileText.textContent;
+            typeWriter(profileText, originalText, 150);
+        }
+    };
+</script>
+</body>
+</html>
